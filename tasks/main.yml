@@ -1,0 +1,16 @@
+---
+# tasks file for nginx
+- name: Install Nginx
+  yum:
+    name: "{{ packagename }}"
+    state: present
+- name: Copy index.html
+  template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+  notify:
+   - Restart Nginx
+   - Wait for Nginx to start
+- name: print message
+  debug:
+     msg: "Nginx has been installed and index.html has been copied."
